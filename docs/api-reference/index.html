@@ -1,0 +1,1127 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-nes33ybi"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>API reference | LXTS</title><link rel="canonical" href="https://ethmcc.github.io/lxts/api-reference/"/><link rel="sitemap" href="/lxts/sitemap-index.xml"/><link rel="shortcut icon" href="/lxts/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v5.18.2"/><meta name="generator" content="Starlight v0.37.7"/><meta property="og:title" content="API reference"/><meta property="og:type" content="article"/><meta property="og:url" content="https://ethmcc.github.io/lxts/api-reference/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Complete reference for LXTS's public package exports, types, options, and errors."/><meta property="og:site_name" content="LXTS"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Complete reference for LXTS's public package exports, types, options, and errors."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/lxts/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/lxts/_astro/index.-u7-0bWR.css"><script type="module" src="/lxts/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-nes33ybi"> <a href="#_top" class="astro-umzl3fe2">Skip to content</a>  <div class="page sl-flex astro-hqjri73b"> <header class="header astro-hqjri73b"><div class="header astro-flrnc4bx"> <div class="title-wrapper sl-flex astro-flrnc4bx"> <a href="/lxts/" class="site-title sl-flex astro-mh3zj4ii">  <span class="astro-mh3zj4ii" translate="no"> LXTS </span> </a>  </div> <div class="sl-flex print:hidden astro-flrnc4bx"> <site-search class="astro-flrnc4bx astro-fcsufmnh" data-translations="{&#34;placeholder&#34;:&#34;Search&#34;}"> <button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-fcsufmnh"> <svg aria-hidden="true" class="astro-fcsufmnh astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-fcsufmnh" aria-hidden="true">Search</span> <kbd class="sl-hidden md:sl-flex astro-fcsufmnh" style="display: none;"> <kbd class="astro-fcsufmnh">Ctrl</kbd><kbd class="astro-fcsufmnh">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="Search" class="astro-fcsufmnh"> <div class="dialog-frame sl-flex astro-fcsufmnh">  <button data-close-modal class="sl-flex md:sl-hidden astro-fcsufmnh"> Cancel </button> <div class="search-container astro-fcsufmnh"> <div id="starlight__search" class="astro-fcsufmnh"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/lxts/_astro/Search.astro_astro_type_script_index_0_lang.D1BODoP4.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-flrnc4bx"> <div class="sl-flex social-icons astro-flrnc4bx">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-53wvfz56"> <span class="sr-only astro-53wvfz56">Select theme</span> <svg aria-hidden="true" class="icon label-icon astro-53wvfz56 astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select autocomplete="off" class="astro-53wvfz56"> <option value="dark" class="astro-53wvfz56">Dark</option><option value="light" class="astro-53wvfz56">Light</option><option value="auto" selected class="astro-53wvfz56">Auto</option> </select> <svg aria-hidden="true" class="icon caret astro-53wvfz56 astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-hqjri73b" aria-label="Main"> <starlight-menu-button class="print:hidden astro-qeirnf3u"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-qeirnf3u"> <svg aria-hidden="true" class="open-menu astro-qeirnf3u astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-qeirnf3u astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-hqjri73b"> <div class="sidebar-content sl-flex astro-hqjri73b"> <sl-sidebar-state-persist data-hash="1fpo7n8" class="astro-6kd2ot72"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-f5ryqkcz"> <li class="astro-f5ryqkcz"> <details open class="astro-f5ryqkcz"> <summary class="astro-f5ryqkcz"> <span class="group-label astro-f5ryqkcz"> <span class="large astro-f5ryqkcz">Start here</span>  </span> <svg aria-hidden="true" class="caret astro-f5ryqkcz astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-f5ryqkcz"> <li class="astro-f5ryqkcz"> <a href="/lxts/" class="astro-f5ryqkcz"> <span class="astro-f5ryqkcz">LXTS</span>  </a> </li><li class="astro-f5ryqkcz"> <a href="/lxts/quickstart/" class="astro-f5ryqkcz"> <span class="astro-f5ryqkcz">Quickstart</span>  </a> </li> </ul>  </details> </li><li class="astro-f5ryqkcz"> <details open class="astro-f5ryqkcz"> <summary class="astro-f5ryqkcz"> <span class="group-label astro-f5ryqkcz"> <span class="large astro-f5ryqkcz">Why LXTS</span>  </span> <svg aria-hidden="true" class="caret astro-f5ryqkcz astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-f5ryqkcz"> <li class="astro-f5ryqkcz"> <a href="/lxts/motivation/" class="astro-f5ryqkcz"> <span class="astro-f5ryqkcz">Why LXTS?</span>  </a> </li> </ul>  </details> </li><li class="astro-f5ryqkcz"> <details open class="astro-f5ryqkcz"> <summary class="astro-f5ryqkcz"> <span class="group-label astro-f5ryqkcz"> <span class="large astro-f5ryqkcz">Tutorials</span>  </span> <svg aria-hidden="true" class="caret astro-f5ryqkcz astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-f5ryqkcz"> <li class="astro-f5ryqkcz"> <a href="/lxts/contracts/" class="astro-f5ryqkcz"> <span class="astro-f5ryqkcz">Modeling a contract</span>  </a> </li><li class="astro-f5ryqkcz"> <a href="/lxts/workloads/" class="astro-f5ryqkcz"> <span class="astro-f5ryqkcz">Running workloads</span>  </a> </li><li class="astro-f5ryqkcz"> <a href="/lxts/campaigns/" class="astro-f5ryqkcz"> <span class="astro-f5ryqkcz">Finding bugs with campaigns</span>  </a> </li><li class="astro-f5ryqkcz"> <a href="/lxts/vitest/" class="astro-f5ryqkcz"> <span class="astro-f5ryqkcz">Using the Vitest integration</span>  </a> </li><li class="astro-f5ryqkcz"> <a href="/lxts/history-replay/" class="astro-f5ryqkcz"> <span class="astro-f5ryqkcz">Saving and replaying histories</span>  </a> </li> </ul>  </details> </li><li class="astro-f5ryqkcz"> <details open class="astro-f5ryqkcz"> <summary class="astro-f5ryqkcz"> <span class="group-label astro-f5ryqkcz"> <span class="large astro-f5ryqkcz">Reference</span>  </span> <svg aria-hidden="true" class="caret astro-f5ryqkcz astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-f5ryqkcz"> <li class="astro-f5ryqkcz"> <a href="/lxts/api-reference/" aria-current="page" class="astro-f5ryqkcz"> <span class="astro-f5ryqkcz">API reference</span>  </a> </li><li class="astro-f5ryqkcz"> <a href="/lxts/motivation-and-tradeoffs/" class="astro-f5ryqkcz"> <span class="astro-f5ryqkcz">Motivation and trade-offs</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-kc2szs56"> <div class="social-icons astro-kc2szs56">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-53wvfz56"> <span class="sr-only astro-53wvfz56">Select theme</span> <svg aria-hidden="true" class="icon label-icon astro-53wvfz56 astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select autocomplete="off" class="astro-53wvfz56"> <option value="dark" class="astro-53wvfz56">Dark</option><option value="light" class="astro-53wvfz56">Light</option><option value="auto" selected class="astro-53wvfz56">Auto</option> </select> <svg aria-hidden="true" class="icon caret astro-53wvfz56 astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-hqjri73b">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-sfn4xivk"> <aside class="right-sidebar-container print:hidden astro-sfn4xivk"> <div class="right-sidebar astro-sfn4xivk"> <script type="module" src="/lxts/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script><script type="module" src="/lxts/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script><div class="lg:sl-hidden astro-fbkjmapc"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-c2cy55bu"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-c2cy55bu"><details id="starlight__mobile-toc" class="astro-c2cy55bu"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-c2cy55bu"><span class="toggle sl-flex astro-c2cy55bu">On this page<svg aria-hidden="true" class="caret astro-c2cy55bu astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-c2cy55bu"></span></summary><div class="dropdown astro-c2cy55bu"><ul class="isMobile astro-xh5esi7x" style="--depth: 0;"> <li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#_top" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#entry-points" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Entry points</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#contracts-and-operations" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Contracts and operations</span> </a> <ul class="isMobile astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#operationfor" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">operationFor</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#operationsubject-model-args-result" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Operation&lt;Subject, Model, Args, Result&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#transitionmodel-result" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Transition&lt;Model, Result&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#executioncontext" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">ExecutionContext</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#observationsubject-model-result" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Observation&lt;Subject, Model, Result&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#contractsubject-model-operations" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Contract&lt;Subject, Model, Operations&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#definecontract" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">defineContract</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#operationregistrysubject-model" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">OperationRegistry&lt;Subject, Model&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#invocation-and-invocationbuilderoperations" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Invocation and InvocationBuilder&lt;Operations&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#workload" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Workload</span> </a>  </li> </ul>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#execution-and-campaigns" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Execution and campaigns</span> </a> <ul class="isMobile astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#fixturesubject-and-setupsubject" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Fixture&lt;Subject&gt; and Setup&lt;Subject&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#executionoptions" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">ExecutionOptions</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#checkworkloadoptionssubject" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">CheckWorkloadOptions&lt;Subject&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#checkresult" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">CheckResult</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#checkworkload" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">checkWorkload</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#checkcontractoptionssubject" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">CheckContractOptions&lt;Subject&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#feedbackretrypolicy" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">FeedbackRetryPolicy</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#campaignresult" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">CampaignResult</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#checkcontract" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">checkContract</span> </a>  </li> </ul>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#workload-generation" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Workload generation</span> </a> <ul class="isMobile astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#workloadarbitraryoptions" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">WorkloadArbitraryOptions</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#workloadarbitrary" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">workloadArbitrary</span> </a>  </li> </ul>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#verification-values-and-histories" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Verification, values, and histories</span> </a> <ul class="isMobile astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#verificationoptions" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">VerificationOptions</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#verificationresult" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">VerificationResult</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#verificationmismatch-and-verificationdiagnostic" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">VerificationMismatch and VerificationDiagnostic</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#verifyhistory" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">verifyHistory</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#historyentry-history-and-outcome-types" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">HistoryEntry, History, and outcome types</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#serializehistory-and-deserializehistory" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">serializeHistory and deserializeHistory</span> </a>  </li> </ul>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#errors-and-assertions" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Errors and assertions</span> </a> <ul class="isMobile astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#assertconformance" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">assertConformance</span> </a>  </li> </ul>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#vitest-integration" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Vitest integration</span> </a> <ul class="isMobile astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#testcontractoptionssubject" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">TestContractOptions&lt;Subject&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#testcontract" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">testContract</span> </a>  </li> </ul>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-fbkjmapc"><div class="sl-container astro-fbkjmapc"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-xh5esi7x" style="--depth: 0;"> <li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#_top" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#entry-points" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Entry points</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#contracts-and-operations" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Contracts and operations</span> </a> <ul class="astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#operationfor" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">operationFor</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#operationsubject-model-args-result" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Operation&lt;Subject, Model, Args, Result&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#transitionmodel-result" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Transition&lt;Model, Result&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#executioncontext" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">ExecutionContext</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#observationsubject-model-result" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Observation&lt;Subject, Model, Result&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#contractsubject-model-operations" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Contract&lt;Subject, Model, Operations&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#definecontract" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">defineContract</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#operationregistrysubject-model" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">OperationRegistry&lt;Subject, Model&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#invocation-and-invocationbuilderoperations" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Invocation and InvocationBuilder&lt;Operations&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#workload" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Workload</span> </a>  </li> </ul>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#execution-and-campaigns" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Execution and campaigns</span> </a> <ul class="astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#fixturesubject-and-setupsubject" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">Fixture&lt;Subject&gt; and Setup&lt;Subject&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#executionoptions" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">ExecutionOptions</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#checkworkloadoptionssubject" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">CheckWorkloadOptions&lt;Subject&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#checkresult" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">CheckResult</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#checkworkload" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">checkWorkload</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#checkcontractoptionssubject" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">CheckContractOptions&lt;Subject&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#feedbackretrypolicy" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">FeedbackRetryPolicy</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#campaignresult" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">CampaignResult</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#checkcontract" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">checkContract</span> </a>  </li> </ul>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#workload-generation" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Workload generation</span> </a> <ul class="astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#workloadarbitraryoptions" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">WorkloadArbitraryOptions</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#workloadarbitrary" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">workloadArbitrary</span> </a>  </li> </ul>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#verification-values-and-histories" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Verification, values, and histories</span> </a> <ul class="astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#verificationoptions" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">VerificationOptions</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#verificationresult" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">VerificationResult</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#verificationmismatch-and-verificationdiagnostic" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">VerificationMismatch and VerificationDiagnostic</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#verifyhistory" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">verifyHistory</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#historyentry-history-and-outcome-types" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">HistoryEntry, History, and outcome types</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#serializehistory-and-deserializehistory" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">serializeHistory and deserializeHistory</span> </a>  </li> </ul>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#errors-and-assertions" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Errors and assertions</span> </a> <ul class="astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#assertconformance" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">assertConformance</span> </a>  </li> </ul>  </li><li class="astro-xh5esi7x" style="--depth: 0;"> <a href="#vitest-integration" class="astro-xh5esi7x" style="--depth: 0;"> <span class="astro-xh5esi7x" style="--depth: 0;">Vitest integration</span> </a> <ul class="astro-xh5esi7x" style="--depth: 1;"> <li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#testcontractoptionssubject" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">TestContractOptions&lt;Subject&gt;</span> </a>  </li><li class="astro-xh5esi7x" style="--depth: 1;"> <a href="#testcontract" class="astro-xh5esi7x" style="--depth: 1;"> <span class="astro-xh5esi7x" style="--depth: 1;">testContract</span> </a>  </li> </ul>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-sfn4xivk">  <main data-pagefind-body class="astro-nes33ybi" lang="en" dir="ltr">    <div class="content-panel astro-nwkxmddn"> <div class="sl-container astro-nwkxmddn"> <h1 id="_top" class="astro-6cvdodpq">API reference</h1>  </div> </div>  <div class="content-panel astro-nwkxmddn"> <div class="sl-container astro-nwkxmddn"> <div class="sl-markdown-content"> <p>This page documents every symbol exported by LXTS’s package entry points.</p>
+<p>Use <code dir="auto">lxts</code> for contracts, workloads, campaigns, and replay.
+Import the optional Vitest adapter from <code dir="auto">lxts/vitest</code>.</p>
+<p>The examples use TypeScript and <code dir="auto">fast-check</code> (<code dir="auto">fc</code>). <code dir="auto">Subject</code> is the
+implementation under test, <code dir="auto">Model</code> is its sequential specification state, and
+<code dir="auto">Operations</code> is the map of named operation definitions.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="entry-points">Entry points</h2><a class="sl-anchor-link" href="#entry-points"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Entry points”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Import</th>
+<th>Exports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">lxts</code></td>
+<td>Contract builders, workload generation and execution, campaigns, history codecs, verification, assertions, and their types and errors.</td>
+</tr>
+<tr>
+<td><code dir="auto">lxts/vitest</code></td>
+<td><code dir="auto">testContract</code>, <code dir="auto">TestContractOptions</code>, and the <code dir="auto">Contract</code>, <code dir="auto">VerificationResult</code>, and <code dir="auto">Workload</code> types.</td>
+</tr>
+</tbody>
+</table>
+<p>The Vitest entry point is not re-exported from <code dir="auto">lxts</code>. It
+requires Vitest (<code dir="auto">^2</code> or <code dir="auto">^3</code>) as a peer dependency.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="contracts-and-operations">Contracts and operations</h2><a class="sl-anchor-link" href="#contracts-and-operations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Contracts and operations”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="operationfor"><code dir="auto">operationFor</code></h3><a class="sl-anchor-link" href="#operationfor"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “operationFor”</span></a></div>
+<div class="expressive-code"><link rel="stylesheet" href="/lxts/_astro/ec.v4551.css"><script type="module" src="/lxts/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">operationFor</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#D6DEEB;--1:#403F53">></span><span style="--0:#D9F5DD;--1:#111111">()</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> &#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Args</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">readonly</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">unknown</span><span style="--0:#D6DEEB;--1:#403F53">[]</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Result</span><span style="--0:#D6DEEB;--1:#403F53">>(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">operation</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operation</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Args</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Result</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--0:#C792EA;--1:#8844AE">=></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operation</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Args</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Result</span><span style="--0:#D6DEEB;--1:#403F53">>;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function operationFor<Subject, Model>(): <Args extends readonly unknown[], Result>(  operation: Operation<Subject, Model, Args, Result>,) => Operation<Subject, Model, Args, Result>;"><div></div></button></div></figure></div>
+<p>Creates a type-checking helper for defining operations against a subject and
+model. Its returned function accepts one operation definition and returns that
+definition unchanged. It checks at runtime that <code dir="auto">args</code>, <code dir="auto">execute</code>, and
+<code dir="auto">transition</code> are present.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">const </span><span style="--0:#82AAFF;--1:#3B61B0">walletOperation</span><span style="--0:#C792EA;--1:#8844AE"> = </span><span style="--0:#82AAFF;--1:#3B61B0">operationFor</span><span style="--0:#C792EA;--1:#8844AE">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Wallet</span><span style="--0:#C792EA;--1:#8844AE">, </span><span style="--0:#C5E478;--1:#3B61B0">number</span><span style="--0:#C792EA;--1:#8844AE">></span><span style="--0:#D6DEEB;--1:#403F53">();</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">const </span><span style="--0:#82AAFF;--1:#3B61B0">deposit</span><span style="--0:#C792EA;--1:#8844AE"> = </span><span style="--0:#82AAFF;--1:#3B61B0">walletOperation</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C792EA;--1:#8844AE">{</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#C792EA;--1:#8844AE">  </span></span><span style="--0:#C792EA;--1:#8844AE">args: </span><span style="--0:#D6DEEB;--1:#403F53">fc</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">tuple</span><span style="--0:#D6DEEB;--1:#403F53">(fc</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">integer</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C792EA;--1:#8844AE">{ min: </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#C792EA;--1:#8844AE">, max: </span><span style="--0:#F78C6C;--1:#AA0982">100</span><span style="--0:#C792EA;--1:#8844AE"> }</span><span style="--0:#D6DEEB;--1:#403F53">))</span><span style="--0:#C792EA;--1:#8844AE">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">execute</span><span style="--0:#C792EA;--1:#8844AE">: </span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#D7DBE0;--1:#403F53">wallet</span><span style="--0:#C792EA;--1:#8844AE">, [</span><span style="--0:#D7DBE0;--1:#403F53">amount</span><span style="--0:#C792EA;--1:#8844AE">]</span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#C792EA;--1:#8844AE"> => </span><span style="--0:#D6DEEB;--1:#403F53">wallet</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">deposit</span><span style="--0:#D6DEEB;--1:#403F53">(amount)</span><span style="--0:#C792EA;--1:#8844AE">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">transition</span><span style="--0:#C792EA;--1:#8844AE">: </span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#D7DBE0;--1:#403F53">balance</span><span style="--0:#C792EA;--1:#8844AE">, [</span><span style="--0:#D7DBE0;--1:#403F53">amount</span><span style="--0:#C792EA;--1:#8844AE">]</span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#C792EA;--1:#8844AE"> => </span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C792EA;--1:#8844AE">{</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#C792EA;--1:#8844AE">    </span></span><span style="--0:#C792EA;--1:#8844AE">state: </span><span style="--0:#D6DEEB;--1:#403F53">balance</span><span style="--0:#C792EA;--1:#8844AE"> + </span><span style="--0:#D6DEEB;--1:#403F53">amount</span><span style="--0:#C792EA;--1:#8844AE">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#C792EA;--1:#8844AE">    </span></span><span style="--0:#C792EA;--1:#8844AE">result: </span><span style="--0:#82AAFF;--1:#3B61B0">undefined</span><span style="--0:#C792EA;--1:#8844AE">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#C792EA;--1:#8844AE">  </span></span><span style="--0:#C792EA;--1:#8844AE">}</span><span style="--0:#D6DEEB;--1:#403F53">)</span><span style="--0:#C792EA;--1:#8844AE">,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">}</span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="const walletOperation = operationFor<Wallet, number>();const deposit = walletOperation({  args: fc.tuple(fc.integer({ min: 1, max: 100 })),  execute: (wallet, [amount]) => wallet.deposit(amount),  transition: (balance, [amount]) => ({    state: balance + amount,    result: undefined,  }),});"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="operationsubject-model-args-result"><code dir="auto">Operation&#x3C;Subject, Model, Args, Result></code></h3><a class="sl-anchor-link" href="#operationsubject-model-args-result"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Operation&#x3C;Subject, Model, Args, Result>”</span></a></div>
+<p>An operation defines how to generate arguments, call the implementation, and
+model one sequential call.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">args</code></td>
+<td><code dir="auto">fast-check</code> <code dir="auto">Arbitrary&#x3C;Args></code></td>
+<td>Generator for the argument tuple.</td>
+</tr>
+<tr>
+<td><code dir="auto">execute</code></td>
+<td><code dir="auto">(subject: Subject, args: Args, context: ExecutionContext) => Result | Promise&#x3C;Result></code></td>
+<td>Calls the implementation and returns its observed result.</td>
+</tr>
+<tr>
+<td><code dir="auto">transition</code></td>
+<td><code dir="auto">(model: Model, args: Args) => Transition&#x3C;Model, Result></code></td>
+<td>Computes the expected result and next model state. Must not call the subject.</td>
+</tr>
+<tr>
+<td><code dir="auto">equals</code></td>
+<td><code dir="auto">(expected: Result, actual: Result) => boolean</code> (optional)</td>
+<td>Custom result comparison. Defaults to structural equality.</td>
+</tr>
+<tr>
+<td><code dir="auto">weight</code></td>
+<td><code dir="auto">number</code> (optional)</td>
+<td>Relative generation weight. Positive finite values are used; otherwise generation treats the weight as <code dir="auto">1</code>. No default property is added to the operation.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="transitionmodel-result"><code dir="auto">Transition&#x3C;Model, Result></code></h3><a class="sl-anchor-link" href="#transitionmodel-result"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Transition&#x3C;Model, Result>”</span></a></div>
+<p>The return value from an operation’s <code dir="auto">transition</code> callback:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">state</code></td>
+<td><code dir="auto">Model</code></td>
+<td>The state after applying the operation.</td>
+</tr>
+<tr>
+<td><code dir="auto">result</code></td>
+<td><code dir="auto">Result</code></td>
+<td>The result the implementation is expected to return.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="executioncontext"><code dir="auto">ExecutionContext</code></h3><a class="sl-anchor-link" href="#executioncontext"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “ExecutionContext”</span></a></div>
+<p>Passed to <code dir="auto">Operation.execute</code> and <code dir="auto">Observation.execute</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">worker</code></td>
+<td><code dir="auto">number</code></td>
+<td>Worker index. Preparation operations use <code dir="auto">-1</code>; a final observation uses <code dir="auto">-2</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">signal</code></td>
+<td><code dir="auto">AbortSignal</code></td>
+<td>Signal from the execution’s abort controller. An operation timeout aborts it.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="observationsubject-model-result"><code dir="auto">Observation&#x3C;Subject, Model, Result></code></h3><a class="sl-anchor-link" href="#observationsubject-model-result"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Observation&#x3C;Subject, Model, Result>”</span></a></div>
+<p>An optional final-state check on a contract.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">execute</code></td>
+<td><code dir="auto">(subject: Subject, context: ExecutionContext) => Result | Promise&#x3C;Result></code></td>
+<td>Reads the implementation’s final state.</td>
+</tr>
+<tr>
+<td><code dir="auto">expected</code></td>
+<td><code dir="auto">(model: Model) => Result</code></td>
+<td>Computes the corresponding expected value from the final model.</td>
+</tr>
+<tr>
+<td><code dir="auto">equals</code></td>
+<td><code dir="auto">(expected: Result, actual: Result) => boolean</code> (optional)</td>
+<td>Custom comparison; defaults to structural equality.</td>
+</tr>
+</tbody>
+</table>
+<p>If a contract has an observation, verification requires a successful recorded
+final observation.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="contractsubject-model-operations"><code dir="auto">Contract&#x3C;Subject, Model, Operations></code></h3><a class="sl-anchor-link" href="#contractsubject-model-operations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Contract&#x3C;Subject, Model, Operations>”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">initial</code></td>
+<td><code dir="auto">() => Model</code></td>
+<td>Creates the starting model. Called when verifying each history.</td>
+</tr>
+<tr>
+<td><code dir="auto">operations</code></td>
+<td><code dir="auto">Operations</code></td>
+<td>Map of operation names to operation definitions.</td>
+</tr>
+<tr>
+<td><code dir="auto">modelEquals</code></td>
+<td><code dir="auto">(a: Model, b: Model) => boolean</code> (optional)</td>
+<td>Model-state comparison used by model-guided generation; defaults to structural equality.</td>
+</tr>
+<tr>
+<td><code dir="auto">observe</code></td>
+<td><code dir="auto">Observation&#x3C;Subject, Model, unknown></code> (optional)</td>
+<td>Optional final-state check.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="definecontract"><code dir="auto">defineContract</code></h3><a class="sl-anchor-link" href="#definecontract"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “defineContract”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">defineContract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">const</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Record</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#C5E478;--1:#3B61B0">string</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">object</span><span style="--0:#D6DEEB;--1:#403F53">>></span><span style="--0:#D9F5DD;--1:#111111">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">contract</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Contract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Contract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53">>;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function defineContract<Subject, Model, const Operations extends Record<string, object>>(  contract: Contract<Subject, Model, Operations>,): Contract<Subject, Model, Operations>;"><div></div></button></div></figure></div>
+<p>Validates that <code dir="auto">initial</code> is a function, <code dir="auto">operations</code> is an object, and each
+operation value is an object, then returns the same contract. It does not deeply
+validate operation definitions; use <code dir="auto">operationFor</code> to check operation
+callbacks.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="operationregistrysubject-model"><code dir="auto">OperationRegistry&#x3C;Subject, Model></code></h3><a class="sl-anchor-link" href="#operationregistrysubject-model"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “OperationRegistry&#x3C;Subject, Model>”</span></a></div>
+<p><code dir="auto">Record&#x3C;string, Operation&#x3C;Subject, Model, readonly unknown[], unknown>></code>.
+This is the broad string-keyed operation map type used when operation names and
+argument/result types are not being retained by a generic <code dir="auto">Contract</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="invocation-and-invocationbuilderoperations"><code dir="auto">Invocation</code> and <code dir="auto">InvocationBuilder&#x3C;Operations></code></h3><a class="sl-anchor-link" href="#invocation-and-invocationbuilderoperations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Invocation and InvocationBuilder&#x3C;Operations>”</span></a></div>
+<p>An <code dir="auto">Invocation</code> describes a call by name and tuple:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">operation</code></td>
+<td><code dir="auto">string</code></td>
+</tr>
+<tr>
+<td><code dir="auto">args</code></td>
+<td><code dir="auto">readonly unknown[]</code></td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">InvocationBuilder&#x3C;Operations></code> maps each operation key to a function whose
+parameters are inferred from that operation’s <code dir="auto">args</code> arbitrary.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">invocationsFor</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">const</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Record</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#C5E478;--1:#3B61B0">string</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">object</span><span style="--0:#D6DEEB;--1:#403F53">>></span><span style="--0:#D9F5DD;--1:#111111">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">contract</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Contract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">InvocationBuilder</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53">>;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function invocationsFor<Subject, Model, const Operations extends Record<string, object>>(  contract: Contract<Subject, Model, Operations>,): InvocationBuilder<Operations>;"><div></div></button></div></figure></div>
+<p>Creates builders for all operation names. The builder snapshots each argument
+tuple when creating the invocation.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">const </span><span style="--0:#82AAFF;--1:#3B61B0">invoke</span><span style="--0:#C792EA;--1:#8844AE"> = </span><span style="--0:#82AAFF;--1:#3B61B0">invocationsFor</span><span style="--0:#D6DEEB;--1:#403F53">(walletContract);</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">const </span><span style="--0:#82AAFF;--1:#3B61B0">workload</span><span style="--0:#C792EA;--1:#8844AE"> = {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#C792EA;--1:#8844AE">  </span></span><span style="--0:#C792EA;--1:#8844AE">prepare:</span><span style="--0:#D6DEEB;--1:#403F53"> [invoke</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">deposit</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#F78C6C;--1:#AA0982">10</span><span style="--0:#D6DEEB;--1:#403F53">)]</span><span style="--0:#C792EA;--1:#8844AE">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#C792EA;--1:#8844AE">  </span></span><span style="--0:#C792EA;--1:#8844AE">workers:</span><span style="--0:#D6DEEB;--1:#403F53"> [[invoke</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">withdraw</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#F78C6C;--1:#AA0982">5</span><span style="--0:#D6DEEB;--1:#403F53">)], [invoke</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">withdraw</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#F78C6C;--1:#AA0982">7</span><span style="--0:#D6DEEB;--1:#403F53">)]]</span><span style="--0:#C792EA;--1:#8844AE">,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">}</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="const invoke = invocationsFor(walletContract);const workload = {  prepare: [invoke.deposit(10)],  workers: [[invoke.withdraw(5)], [invoke.withdraw(7)]],};"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="workload"><code dir="auto">Workload</code></h3><a class="sl-anchor-link" href="#workload"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Workload”</span></a></div>
+<p>A workload describes sequential setup operations followed by concurrent worker
+sequences.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">prepare</code></td>
+<td><code dir="auto">readonly Invocation[]</code></td>
+<td>Operations run sequentially before workers begin.</td>
+</tr>
+<tr>
+<td><code dir="auto">workers</code></td>
+<td><code dir="auto">readonly (readonly Invocation[])[]</code></td>
+<td>One ordered invocation list per worker. Different workers may overlap.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="execution-and-campaigns">Execution and campaigns</h2><a class="sl-anchor-link" href="#execution-and-campaigns"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Execution and campaigns”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="fixturesubject-and-setupsubject"><code dir="auto">Fixture&#x3C;Subject></code> and <code dir="auto">Setup&#x3C;Subject></code></h3><a class="sl-anchor-link" href="#fixturesubject-and-setupsubject"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Fixture&#x3C;Subject> and Setup&#x3C;Subject>”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Fixture property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">subject</code></td>
+<td><code dir="auto">Subject</code></td>
+<td>Default subject used for preparation, observation, and workers without a worker-specific subject.</td>
+</tr>
+<tr>
+<td><code dir="auto">createWorkerSubject</code></td>
+<td><code dir="auto">(worker: number) => Subject | Promise&#x3C;Subject></code> (optional)</td>
+<td>Creates the subject passed to a worker. Called once for each worker before concurrent operations start.</td>
+</tr>
+<tr>
+<td><code dir="auto">teardown</code></td>
+<td><code dir="auto">() => void | Promise&#x3C;void></code> (optional)</td>
+<td>Releases fixture resources after <code dir="auto">checkWorkload</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">Setup&#x3C;Subject></code> is <code dir="auto">() => Fixture&#x3C;Subject> | Promise&#x3C;Fixture&#x3C;Subject>></code>.
+<code dir="auto">checkWorkload</code> owns fixture setup and cleanup.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="executionoptions"><code dir="auto">ExecutionOptions</code></h3><a class="sl-anchor-link" href="#executionoptions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “ExecutionOptions”</span></a></div>
+<p>Pass these options as <code dir="auto">CheckWorkloadOptions.execution</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">scheduler</code></td>
+<td><code dir="auto">"natural" | "synchronized-start"</code></td>
+<td><code dir="auto">"natural"</code></td>
+<td><code dir="auto">"natural"</code> starts worker loops normally. <code dir="auto">"synchronized-start"</code> releases worker loops together after setup and preparation.</td>
+</tr>
+<tr>
+<td><code dir="auto">invocationDelays</code></td>
+<td><code dir="auto">readonly number[]</code></td>
+<td>No delays</td>
+<td>Optional per-operation-index delay in milliseconds, applied before that index on each worker. Each provided delay must be a non-negative integer.</td>
+</tr>
+<tr>
+<td><code dir="auto">operationTimeoutMs</code></td>
+<td><code dir="auto">number</code></td>
+<td>No timeout</td>
+<td>Deadline for each asynchronous operation. Must be a non-negative integer. A timeout records a pending outcome and aborts the execution signal.</td>
+</tr>
+<tr>
+<td><code dir="auto">abortController</code></td>
+<td><code dir="auto">AbortController</code></td>
+<td>A new controller</td>
+<td>Supplies the signal passed in execution contexts.</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">invocationDelays</code> does not delay preparation operations or the final
+observation. Synchronous operation results are not time-limited by
+<code dir="auto">operationTimeoutMs</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="checkworkloadoptionssubject"><code dir="auto">CheckWorkloadOptions&#x3C;Subject></code></h3><a class="sl-anchor-link" href="#checkworkloadoptionssubject"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “CheckWorkloadOptions&#x3C;Subject>”</span></a></div>
+<p>Extends <code dir="auto">VerificationOptions</code> with these fields:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">setup</code></td>
+<td><code dir="auto">Setup&#x3C;Subject></code></td>
+<td>Required</td>
+<td>Creates a fresh fixture for this workload.</td>
+</tr>
+<tr>
+<td><code dir="auto">execution</code></td>
+<td><code dir="auto">ExecutionOptions</code></td>
+<td><code dir="auto">{}</code></td>
+<td>Controls worker scheduling, delays, timeout, and abort signal.</td>
+</tr>
+<tr>
+<td><code dir="auto">maxNodes</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">100_000</code> unless overridden by <code dir="auto">nodeBudget</code></td>
+<td>Legacy verification node limit.</td>
+</tr>
+<tr>
+<td><code dir="auto">nodeBudget</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">100_000</code></td>
+<td>Maximum search nodes used by verification; takes precedence over <code dir="auto">maxNodes</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Both node-limit fields must be non-negative integers.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="checkresult"><code dir="auto">CheckResult</code></h3><a class="sl-anchor-link" href="#checkresult"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “CheckResult”</span></a></div>
+<p>The discriminated union returned by <code dir="auto">checkWorkload</code>. Every variant includes the
+<code dir="auto">workload</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code dir="auto">status</code></th>
+<th>Additional fields</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">"verified"</code></td>
+<td><code dir="auto">history</code>, <code dir="auto">verification</code> (<code dir="auto">VerificationResult</code> with status <code dir="auto">"valid"</code>)</td>
+<td>The execution has a legal sequential explanation.</td>
+</tr>
+<tr>
+<td><code dir="auto">"invalid"</code></td>
+<td><code dir="auto">history</code>, <code dir="auto">verification</code> (<code dir="auto">VerificationResult</code> with status <code dir="auto">"invalid"</code>)</td>
+<td>No legal sequential explanation was found.</td>
+</tr>
+<tr>
+<td><code dir="auto">"inconclusive"</code></td>
+<td><code dir="auto">history</code>, <code dir="auto">verification</code> (<code dir="auto">VerificationResult</code> with status <code dir="auto">"inconclusive"</code>)</td>
+<td>Search reached its configured node budget.</td>
+</tr>
+<tr>
+<td><code dir="auto">"setup-failed"</code></td>
+<td><code dir="auto">error: FixtureSetupError</code></td>
+<td>Fixture setup rejected or threw.</td>
+</tr>
+<tr>
+<td><code dir="auto">"execution-failed"</code></td>
+<td>optional <code dir="auto">history</code>, <code dir="auto">error: unknown</code></td>
+<td>Execution or final observation failed.</td>
+</tr>
+<tr>
+<td><code dir="auto">"contract-failed"</code></td>
+<td><code dir="auto">history</code>, <code dir="auto">error: unknown</code></td>
+<td>Contract verification code threw.</td>
+</tr>
+<tr>
+<td><code dir="auto">"cleanup-failed"</code></td>
+<td><code dir="auto">history</code>, <code dir="auto">error: FixtureTeardownError</code></td>
+<td>Fixture teardown failed.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="checkworkload"><code dir="auto">checkWorkload</code></h3><a class="sl-anchor-link" href="#checkworkload"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “checkWorkload”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">checkWorkload</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">object</span><span style="--0:#D6DEEB;--1:#403F53">></span><span style="--0:#D9F5DD;--1:#111111">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">contract</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Contract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">workload</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Workload</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">options</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">CheckWorkloadOptions</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Promise</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">CheckResult</span><span style="--0:#D6DEEB;--1:#403F53">>;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function checkWorkload<Subject, Model, Operations extends object>(  contract: Contract<Subject, Model, Operations>,  workload: Workload,  options: CheckWorkloadOptions<Subject>,): Promise<CheckResult>;"><div></div></button></div></figure></div>
+<p>Creates a fixture, executes the workload, verifies its history, and attempts
+fixture teardown. The result status distinguishes conformance outcomes from
+setup, execution, contract, and cleanup failures. Always handle non-verified
+statuses or pass the result to <code dir="auto">assertConformance</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="checkcontractoptionssubject"><code dir="auto">CheckContractOptions&#x3C;Subject></code></h3><a class="sl-anchor-link" href="#checkcontractoptionssubject"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “CheckContractOptions&#x3C;Subject>”</span></a></div>
+<p>Extends <code dir="auto">CheckWorkloadOptions&#x3C;Subject></code>.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">policy</code></td>
+<td><code dir="auto">FeedbackRetryPolicy</code></td>
+<td>—</td>
+<td>Optional model-feedback retry policy for adjusting worker start offsets on verified workloads.</td>
+</tr>
+<tr>
+<td><code dir="auto">arbitrary</code></td>
+<td><code dir="auto">fast-check</code> <code dir="auto">Arbitrary&#x3C;Workload></code></td>
+<td>Generated by <code dir="auto">workloadArbitrary</code></td>
+<td>Custom workload generator.</td>
+</tr>
+<tr>
+<td><code dir="auto">runs</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">concurrentRuns ?? 20</code></td>
+<td>Positive integer. Number of generated workloads; with <code dir="auto">policy</code>, this is the fixture-execution budget for generated workloads and retries.</td>
+</tr>
+<tr>
+<td><code dir="auto">seed</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">fast-check</code> default</td>
+<td>Seed for workload sampling.</td>
+</tr>
+<tr>
+<td><code dir="auto">strategy</code></td>
+<td><code dir="auto">"random" | "model-guided"</code></td>
+<td><code dir="auto">"model-guided"</code></td>
+<td>Strategy used when LXTS creates its default arbitrary.</td>
+</tr>
+<tr>
+<td><code dir="auto">shrinkBudget</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">20</code></td>
+<td>Maximum number of smaller workload attempts after finding an invalid case. Must be a non-negative integer. Set to <code dir="auto">0</code> to disable shrinking.</td>
+</tr>
+<tr>
+<td><code dir="auto">sequentialRuns</code></td>
+<td><code dir="auto">number</code></td>
+<td>—</td>
+<td>Declared option; currently not read by <code dir="auto">checkContract</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">concurrentRuns</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">20</code> if <code dir="auto">runs</code> is omitted</td>
+<td>Fallback for <code dir="auto">runs</code> despite the field’s name.</td>
+</tr>
+<tr>
+<td><code dir="auto">setup</code>, <code dir="auto">execution</code>, <code dir="auto">maxNodes</code>, <code dir="auto">nodeBudget</code></td>
+<td>As in <code dir="auto">CheckWorkloadOptions</code></td>
+<td>As above</td>
+<td>Fixture, execution, and verification configuration for every generated workload.</td>
+</tr>
+</tbody>
+</table>
+<p>The default arbitrary uses preparation length up to <code dir="auto">3</code>, exactly <code dir="auto">2</code> workers,
+and <code dir="auto">1</code> to <code dir="auto">4</code> operations per worker. The default generation strategy is
+model-guided. Without a retry policy, shrinking can make <code dir="auto">checked</code> exceed
+<code dir="auto">runs</code>. With a policy, retries consume the run budget and shrinking uses any
+remaining budget.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="feedbackretrypolicy"><code dir="auto">FeedbackRetryPolicy</code></h3><a class="sl-anchor-link" href="#feedbackretrypolicy"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “FeedbackRetryPolicy”</span></a></div>
+<p>Exported from <code dir="auto">lxts</code>. When provided as <code dir="auto">CheckContractOptions.policy</code>, this
+policy retries eligible, verified workloads with adjusted worker start offsets.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">kind</code></td>
+<td><code dir="auto">"feedback-directed"</code></td>
+<td>Selects the model-feedback retry policy.</td>
+</tr>
+<tr>
+<td><code dir="auto">maxRetries</code></td>
+<td><code dir="auto">number</code></td>
+<td>Maximum additional attempts for one workload after its initial attempt. Must be a non-negative safe integer.</td>
+</tr>
+<tr>
+<td><code dir="auto">delayStepMs</code></td>
+<td><code dir="auto">number</code></td>
+<td>Increase in relative delay for each retry, in milliseconds. Must be a non-negative integer no greater than <code dir="auto">2^31-1</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">maxDelayMs</code></td>
+<td><code dir="auto">number</code></td>
+<td>Ceiling on the relative delay, in milliseconds. Must be a non-negative integer no greater than <code dir="auto">2^31-1</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Feedback is computed from the first two worker calls only when they belong to
+different workers and no subsequent call starts before both complete. LXTS
+applies the workload’s preparation operations to the model and compares the
+observed returns against both serial orders, using operation-specific <code dir="auto">equals</code>
+callbacks or structural equality. A retry is scheduled only if exactly one
+order matches and the attempt verified. Ambiguous pairs, invalid or failed
+attempts, and exhausted retry caps advance to the next workload or terminate
+the campaign according to its result. Each attempt creates a fresh fixture.
+Offsets are applied once at worker start. A zero <code dir="auto">delayStepMs</code> repeats eligible
+workloads with synchronized starts.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="campaignresult"><code dir="auto">CampaignResult</code></h3><a class="sl-anchor-link" href="#campaignresult"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “CampaignResult”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">status</code></td>
+<td><code dir="auto">"verified" | "invalid" | "inconclusive" | "fatal"</code></td>
+<td>Overall campaign result.</td>
+</tr>
+<tr>
+<td><code dir="auto">runs</code></td>
+<td><code dir="auto">number</code></td>
+<td>Requested campaign run count.</td>
+</tr>
+<tr>
+<td><code dir="auto">checked</code></td>
+<td><code dir="auto">number</code></td>
+<td>Number of checks made, including shrinking attempts.</td>
+</tr>
+<tr>
+<td><code dir="auto">results</code></td>
+<td><code dir="auto">readonly CheckResult[]</code></td>
+<td>Results from generated workloads and any shrink attempts.</td>
+</tr>
+<tr>
+<td><code dir="auto">counterexample</code></td>
+<td>invalid <code dir="auto">CheckResult</code> (optional)</td>
+<td>Smallest invalid case found within the shrink budget.</td>
+</tr>
+<tr>
+<td><code dir="auto">firstFailure</code></td>
+<td><code dir="auto">{ seed: number; workload: Workload; workerOffsetsMs: readonly number[]; executionIndex: number }</code> (optional)</td>
+<td>First invalid attempt before shrinking. <code dir="auto">executionIndex</code> is one-based in <code dir="auto">results</code>; offsets are milliseconds.</td>
+</tr>
+<tr>
+<td><code dir="auto">originalCounterexample</code></td>
+<td>invalid <code dir="auto">CheckResult</code> (optional)</td>
+<td>First invalid case before shrinking.</td>
+</tr>
+<tr>
+<td><code dir="auto">shrinkCount</code></td>
+<td><code dir="auto">number</code></td>
+<td>Number of shrink candidates checked.</td>
+</tr>
+<tr>
+<td><code dir="auto">fatalError</code></td>
+<td><code dir="auto">unknown</code> (optional)</td>
+<td>Error associated with a fatal result.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="checkcontract"><code dir="auto">checkContract</code></h3><a class="sl-anchor-link" href="#checkcontract"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “checkContract”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">checkContract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">const</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">object</span><span style="--0:#D6DEEB;--1:#403F53">></span><span style="--0:#D9F5DD;--1:#111111">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">contract</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Contract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">options</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">CheckContractOptions</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Promise</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">CampaignResult</span><span style="--0:#D6DEEB;--1:#403F53">>;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function checkContract<Subject, Model, const Operations extends object>(  contract: Contract<Subject, Model, Operations>,  options: CheckContractOptions<Subject>,): Promise<CampaignResult>;"><div></div></button></div></figure></div>
+<p>Samples and checks workloads until all requested runs pass, a non-pass result
+requires early termination, or an invalid workload is found. Invalid workloads
+are reduced with a bounded set of simpler candidates. The <code dir="auto">runs</code> property in
+the result is the requested count; use <code dir="auto">checked</code> for the number actually
+executed.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="workload-generation">Workload generation</h2><a class="sl-anchor-link" href="#workload-generation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Workload generation”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="workloadarbitraryoptions"><code dir="auto">WorkloadArbitraryOptions</code></h3><a class="sl-anchor-link" href="#workloadarbitraryoptions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “WorkloadArbitraryOptions”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">prepareLength</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">3</code></td>
+<td>Maximum number of preparation operations.</td>
+</tr>
+<tr>
+<td><code dir="auto">prepareMinLength</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">0</code></td>
+<td>Minimum number of preparation operations.</td>
+</tr>
+<tr>
+<td><code dir="auto">workers</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">2</code></td>
+<td>Number of workers for random generation. Model-guided generation always produces two workers.</td>
+</tr>
+<tr>
+<td><code dir="auto">workerOperations</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">1</code></td>
+<td>Maximum operations per worker for random generation. Model-guided generation produces one per worker.</td>
+</tr>
+<tr>
+<td><code dir="auto">workerMinOperations</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">1</code></td>
+<td>Minimum operations per worker for random generation. Model-guided generation produces one per worker.</td>
+</tr>
+<tr>
+<td><code dir="auto">strategy</code></td>
+<td><code dir="auto">"random" | "model-guided"</code></td>
+<td><code dir="auto">"random"</code></td>
+<td>Selects uniform random workloads or workloads guided by model transitions.</td>
+</tr>
+<tr>
+<td><code dir="auto">seed</code></td>
+<td><code dir="auto">number</code></td>
+<td>—</td>
+<td>Declared option; currently not read by <code dir="auto">workloadArbitrary</code>. Pass a seed to <code dir="auto">fast-check</code> when sampling an arbitrary instead.</td>
+</tr>
+<tr>
+<td><code dir="auto">preparationCandidates</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">6</code></td>
+<td>Candidate invocation count per preparation position for model-guided generation. Must be a positive integer.</td>
+</tr>
+<tr>
+<td><code dir="auto">candidatePoolSize</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">20</code></td>
+<td>Candidate invocation count for model-guided operation pairs. Must be an integer of at least <code dir="auto">2</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">explorationRate</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">0.2</code></td>
+<td>Proportion of model-guided generation reserved for unguided exploration, from <code dir="auto">0</code> through <code dir="auto">1</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Lengths and counts must be integers within valid bounds. <code dir="auto">prepareLength</code> must
+be at least <code dir="auto">prepareMinLength</code>; worker operation maximum must be at least its
+minimum. <code dir="auto">workers</code> must be at least <code dir="auto">1</code>. Candidate pool and exploration
+settings are validated for either strategy.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="workloadarbitrary"><code dir="auto">workloadArbitrary</code></h3><a class="sl-anchor-link" href="#workloadarbitrary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “workloadArbitrary”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">workloadArbitrary</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">object</span><span style="--0:#D6DEEB;--1:#403F53">></span><span style="--0:#D9F5DD;--1:#111111">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">contract</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Contract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">options</span><span style="--0:#7FDBCA;--1:#096E72">?:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">WorkloadArbitraryOptions</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">fast</span><span style="--0:#D6DEEB;--1:#403F53">-check</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#FFCB8B;--1:#111111">Arbitrary</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Workload</span><span style="--0:#D6DEEB;--1:#403F53">>;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function workloadArbitrary<Subject, Model, Operations extends object>(  contract: Contract<Subject, Model, Operations>,  options?: WorkloadArbitraryOptions,): fast-check.Arbitrary<Workload>;"><div></div></button></div></figure></div>
+<p>Creates workloads from the contract’s argument arbitraries. With the <code dir="auto">"random"</code>
+strategy, it uses the configured preparation length, worker count, and
+per-worker operation bounds. With <code dir="auto">"model-guided"</code>, it generates preparation
+operations based on model transitions and selects a pair of operations likely
+to expose state or result ordering effects. That strategy always returns two
+workers containing one operation each; <code dir="auto">workers</code> and the per-worker bounds do
+not change that output shape.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="verification-values-and-histories">Verification, values, and histories</h2><a class="sl-anchor-link" href="#verification-values-and-histories"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Verification, values, and histories”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="verificationoptions"><code dir="auto">VerificationOptions</code></h3><a class="sl-anchor-link" href="#verificationoptions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “VerificationOptions”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">nodeBudget</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">100_000</code></td>
+<td>Preferred maximum number of search nodes.</td>
+</tr>
+<tr>
+<td><code dir="auto">maxNodes</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">100_000</code></td>
+<td>Alternate/legacy maximum; used only when <code dir="auto">nodeBudget</code> is omitted.</td>
+</tr>
+</tbody>
+</table>
+<p>The selected value must be a non-negative integer. A budget of <code dir="auto">0</code> allows no
+search nodes and therefore returns an inconclusive result for verification.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="verificationresult"><code dir="auto">VerificationResult</code></h3><a class="sl-anchor-link" href="#verificationresult"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “VerificationResult”</span></a></div>
+<table>
+<thead>
+<tr>
+<th><code dir="auto">status</code></th>
+<th>Additional fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">"valid"</code></td>
+<td><code dir="auto">linearization: readonly number[]</code> (entry IDs in a valid sequential order), <code dir="auto">explored: number</code></td>
+</tr>
+<tr>
+<td><code dir="auto">"invalid"</code></td>
+<td><code dir="auto">explored: number</code>, optional <code dir="auto">diagnostic: VerificationDiagnostic</code></td>
+</tr>
+<tr>
+<td><code dir="auto">"inconclusive"</code></td>
+<td><code dir="auto">explored: number</code>, <code dir="auto">reason: string</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="verificationmismatch-and-verificationdiagnostic"><code dir="auto">VerificationMismatch</code> and <code dir="auto">VerificationDiagnostic</code></h3><a class="sl-anchor-link" href="#verificationmismatch-and-verificationdiagnostic"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “VerificationMismatch and VerificationDiagnostic”</span></a></div>
+<p><code dir="auto">VerificationMismatch</code> contains <code dir="auto">operationId: number</code>, <code dir="auto">operation: string</code>,
+<code dir="auto">predicted: unknown</code>, and <code dir="auto">observed: unknown</code>. The special operation ID <code dir="auto">-1</code>
+and name <code dir="auto">"&#x3C;observation>"</code> identify a final-observation mismatch.</p>
+<p><code dir="auto">VerificationDiagnostic</code> contains <code dir="auto">mismatches: readonly VerificationMismatch[]</code>.
+The main verifier retains up to 32 mismatches in a failed search.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="verifyhistory"><code dir="auto">verifyHistory</code></h3><a class="sl-anchor-link" href="#verifyhistory"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “verifyHistory”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">verifyHistory</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">object</span><span style="--0:#D6DEEB;--1:#403F53">></span><span style="--0:#D9F5DD;--1:#111111">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">contract</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Contract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">history</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">History</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">options</span><span style="--0:#7FDBCA;--1:#096E72">?:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">VerificationOptions</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">VerificationResult</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function verifyHistory<Subject, Model, Operations extends object>(  contract: Contract<Subject, Model, Operations>,  history: History,  options?: VerificationOptions,): VerificationResult;"><div></div></button></div></figure></div>
+<p>Searches for a sequential ordering that preserves real-time ordering and
+matches the contract’s operation results and optional final observation. It
+does not execute the subject.</p>
+<p>Throws <code dir="auto">HistoryValidationError</code> for malformed history or unknown operation
+names, <code dir="auto">ContractExecutionError</code> when the history contains thrown/pending
+outcomes or lacks a required observation, and <code dir="auto">ContractTransitionError</code> when
+contract initialization, a transition, or expected observation throws. An
+invalid node budget throws <code dir="auto">Error</code>. A well-formed history that cannot be
+explained returns <code dir="auto">status: "invalid"</code> rather than throwing.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="historyentry-history-and-outcome-types"><code dir="auto">HistoryEntry</code>, <code dir="auto">History</code>, and outcome types</h3><a class="sl-anchor-link" href="#historyentry-history-and-outcome-types"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “HistoryEntry, History, and outcome types”</span></a></div>
+<p><code dir="auto">History</code> contains <code dir="auto">entries: readonly HistoryEntry[]</code> and optional
+<code dir="auto">finalObservation: FinalObservation</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code dir="auto">HistoryEntry</code> property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">id</code></td>
+<td><code dir="auto">number</code></td>
+<td>Unique non-negative entry ID.</td>
+</tr>
+<tr>
+<td><code dir="auto">worker</code></td>
+<td><code dir="auto">number</code></td>
+<td>Worker index; <code dir="auto">-1</code> denotes preparation.</td>
+</tr>
+<tr>
+<td><code dir="auto">operation</code></td>
+<td><code dir="auto">string</code></td>
+<td>Contract operation name.</td>
+</tr>
+<tr>
+<td><code dir="auto">args</code></td>
+<td><code dir="auto">readonly unknown[]</code></td>
+<td>Recorded argument tuple.</td>
+</tr>
+<tr>
+<td><code dir="auto">invoked</code></td>
+<td><code dir="auto">number</code></td>
+<td>Invocation clock value.</td>
+</tr>
+<tr>
+<td><code dir="auto">completed</code></td>
+<td><code dir="auto">number</code> (optional)</td>
+<td>Completion clock value; absent for unfinished work.</td>
+</tr>
+<tr>
+<td><code dir="auto">outcome</code></td>
+<td><code dir="auto">OperationOutcome</code></td>
+<td>Return value, thrown diagnostic, or pending state.</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">OperationOutcome</code> is one of:</p>
+<ul>
+<li><code dir="auto">{ kind: "returned"; value: unknown }</code></li>
+<li><code dir="auto">{ kind: "threw"; error: ErrorDiagnostic }</code></li>
+<li><code dir="auto">{ kind: "pending" }</code></li>
+</ul>
+<p><code dir="auto">ErrorDiagnostic</code> contains <code dir="auto">name: string</code>, <code dir="auto">message: string</code>, and optional
+<code dir="auto">cause: unknown</code>.</p>
+<p><code dir="auto">FinalObservation</code> is <code dir="auto">{ kind: "observed"; value: unknown }</code>,
+<code dir="auto">{ kind: "failed"; error: ErrorDiagnostic }</code>, or <code dir="auto">{ kind: "absent" }</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="serializehistory-and-deserializehistory"><code dir="auto">serializeHistory</code> and <code dir="auto">deserializeHistory</code></h3><a class="sl-anchor-link" href="#serializehistory-and-deserializehistory"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “serializeHistory and deserializeHistory”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">serializeHistory</span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#D7DBE0;--1:#403F53">history</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--1:#111111"><span style="--0:#FFCB8B">History</span><span style="--0:#D9F5DD">)</span></span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">string</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">deserializeHistory</span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#D7DBE0;--1:#403F53">serialized</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">string</span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">History</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function serializeHistory(history: History): string;function deserializeHistory(serialized: string): History;"><div></div></button></div></figure></div>
+<p><code dir="auto">serializeHistory</code> validates a history and returns JSON text in LXTS’s
+versioned envelope. It encodes <code dir="auto">undefined</code>, special numbers (<code dir="auto">NaN</code>, infinities,
+and negative zero), sparse arrays, maps, sets, and plain objects. It throws
+<code dir="auto">HistoryValidationError</code> if the history or a serialized value is invalid.</p>
+<p><code dir="auto">deserializeHistory</code> parses the JSON envelope, reconstructs encoded values,
+validates the resulting history, and returns it. Invalid JSON, unsupported
+envelopes, malformed values, or invalid histories throw <code dir="auto">HistoryValidationError</code>.
+Store histories as test artifacts only when their arguments and results are
+suitable for retention.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="errors-and-assertions">Errors and assertions</h2><a class="sl-anchor-link" href="#errors-and-assertions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Errors and assertions”</span></a></div>
+<p>All error classes below extend <code dir="auto">Error</code>; they set <code dir="auto">name</code> to the class name.
+Constructors accept the following parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Constructor</th>
+<th>Public fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">HistoryValidationError</code></td>
+<td><code dir="auto">(issues: readonly string[])</code></td>
+<td><code dir="auto">issues</code></td>
+</tr>
+<tr>
+<td><code dir="auto">ContractExecutionError</code></td>
+<td><code dir="auto">(message: string)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code dir="auto">ContractTransitionError</code></td>
+<td><code dir="auto">(message: string, operation: string, cause?: unknown)</code></td>
+<td><code dir="auto">operation</code>, optional <code dir="auto">cause</code></td>
+</tr>
+<tr>
+<td><code dir="auto">ConformanceError</code></td>
+<td><code dir="auto">(workload: Workload, history: History, verification: VerificationResult)</code></td>
+<td><code dir="auto">workload</code>, <code dir="auto">history</code>, <code dir="auto">verification</code></td>
+</tr>
+<tr>
+<td><code dir="auto">SearchLimitError</code></td>
+<td><code dir="auto">(verification: Extract&#x3C;VerificationResult, { status: "inconclusive" }>)</code></td>
+<td><code dir="auto">verification</code></td>
+</tr>
+<tr>
+<td><code dir="auto">OperationExecutionError</code></td>
+<td><code dir="auto">(operation: string, worker: number, cause?: unknown)</code></td>
+<td><code dir="auto">operation</code>, <code dir="auto">worker</code>, optional <code dir="auto">cause</code></td>
+</tr>
+<tr>
+<td><code dir="auto">FixtureSetupError</code></td>
+<td><code dir="auto">(message: string, cause?: unknown)</code></td>
+<td>optional <code dir="auto">cause</code></td>
+</tr>
+<tr>
+<td><code dir="auto">FixtureTeardownError</code></td>
+<td><code dir="auto">(message: string, cause?: unknown)</code></td>
+<td>optional <code dir="auto">cause</code></td>
+</tr>
+<tr>
+<td><code dir="auto">InvalidContractError</code></td>
+<td><code dir="auto">(message: string, cause?: unknown)</code></td>
+<td>optional <code dir="auto">cause</code></td>
+</tr>
+<tr>
+<td><code dir="auto">InvalidHistoryError</code></td>
+<td><code dir="auto">(issues: readonly string[])</code></td>
+<td><code dir="auto">issues</code></td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">HistoryValidationError</code> and <code dir="auto">InvalidHistoryError</code> format their message from
+the issue list. <code dir="auto">ContractTransitionError</code>, <code dir="auto">OperationExecutionError</code>,
+<code dir="auto">FixtureSetupError</code>, <code dir="auto">FixtureTeardownError</code>, and <code dir="auto">InvalidContractError</code> retain
+the optional original error as <code dir="auto">cause</code>. <code dir="auto">InvalidContractError</code> is exported for
+consumers but is not currently thrown by LXTS’s public helpers.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="assertconformance"><code dir="auto">assertConformance</code></h3><a class="sl-anchor-link" href="#assertconformance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “assertConformance”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">assertConformance</span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#D7DBE0;--1:#403F53">check</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--1:#111111"><span style="--0:#FFCB8B">CheckResult</span><span style="--0:#D9F5DD">)</span></span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">void</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function assertConformance(check: CheckResult): void;"><div></div></button></div></figure></div>
+<p>Returns when <code dir="auto">check.status</code> is <code dir="auto">"verified"</code>. Throws <code dir="auto">ConformanceError</code> for an
+invalid result, <code dir="auto">SearchLimitError</code> for an inconclusive result, or the result’s
+error for setup, execution, contract, and cleanup failures.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="vitest-integration">Vitest integration</h2><a class="sl-anchor-link" href="#vitest-integration"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Vitest integration”</span></a></div>
+<p>Import from <code dir="auto">lxts/vitest</code>. <code dir="auto">testContract</code> registers tests in the currently
+active Vitest suite; call it from a test file or suite definition.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="testcontractoptionssubject"><code dir="auto">TestContractOptions&#x3C;Subject></code></h3><a class="sl-anchor-link" href="#testcontractoptionssubject"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “TestContractOptions&#x3C;Subject>”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">setup</code></td>
+<td><code dir="auto">Setup&#x3C;Subject></code></td>
+<td>Required</td>
+<td>Creates a fixture for each generated workload.</td>
+</tr>
+<tr>
+<td><code dir="auto">runs</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">20</code></td>
+<td>Fallback number of sequential and concurrent generated workloads.</td>
+</tr>
+<tr>
+<td><code dir="auto">concurrentRuns</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">runs ?? 20</code></td>
+<td>Legacy/fallback count for the concurrent suite.</td>
+</tr>
+<tr>
+<td><code dir="auto">maxPrepareOperations</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">3</code></td>
+<td>Maximum concurrent preparation operations.</td>
+</tr>
+<tr>
+<td><code dir="auto">maxOperationsPerWorker</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">12</code> for sequential and <code dir="auto">4</code> for concurrent when unset (concurrent also falls back to <code dir="auto">sequential.maxOperations</code>)</td>
+<td>Per-worker operation limit; a top-level value is used by both suites unless overridden in <code dir="auto">sequential</code> or <code dir="auto">concurrent</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">maxSearchNodes</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">100_000</code></td>
+<td>Maps to <code dir="auto">nodeBudget</code> for every check.</td>
+</tr>
+<tr>
+<td><code dir="auto">seed</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">fast-check</code> default</td>
+<td>Seed used when sampling generated workloads.</td>
+</tr>
+<tr>
+<td><code dir="auto">strategy</code></td>
+<td><code dir="auto">"random" | "model-guided"</code></td>
+<td><code dir="auto">"model-guided"</code></td>
+<td>Top-level concurrent generation strategy.</td>
+</tr>
+<tr>
+<td><code dir="auto">candidatePoolSize</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">20</code></td>
+<td>Top-level model-guided candidate pool size.</td>
+</tr>
+<tr>
+<td><code dir="auto">preparationCandidates</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">6</code></td>
+<td>Top-level model-guided preparation candidate count.</td>
+</tr>
+<tr>
+<td><code dir="auto">explorationRate</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">0.2</code></td>
+<td>Top-level model-guided unguided exploration rate.</td>
+</tr>
+<tr>
+<td><code dir="auto">scenario</code></td>
+<td><code dir="auto">readonly { name: string; workload: Workload }[]</code></td>
+<td><code dir="auto">[]</code></td>
+<td>Additional named workloads registered as Vitest tests.</td>
+</tr>
+<tr>
+<td><code dir="auto">sequential</code></td>
+<td><code dir="auto">object</code> (optional)</td>
+<td>—</td>
+<td><code dir="auto">runs?: number</code>, <code dir="auto">maxOperations?: number</code>; overrides the sequential suite’s count and both preparation/worker operation limits.</td>
+</tr>
+<tr>
+<td><code dir="auto">concurrent</code></td>
+<td><code dir="auto">object</code> (optional)</td>
+<td>—</td>
+<td>Per-concurrent-suite overrides described below.</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">concurrent</code> supports:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">runs</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">concurrentRuns ?? runs ?? 20</code></td>
+</tr>
+<tr>
+<td><code dir="auto">strategy</code></td>
+<td><code dir="auto">"random" | "model-guided"</code></td>
+<td><code dir="auto">strategy ?? "model-guided"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">maxPrepareOperations</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">maxPrepareOperations ?? 3</code></td>
+</tr>
+<tr>
+<td><code dir="auto">maxOperationsPerWorker</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">maxOperationsPerWorker ?? sequential.maxOperations ?? 4</code></td>
+</tr>
+<tr>
+<td><code dir="auto">candidatePoolSize</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">candidatePoolSize</code></td>
+</tr>
+<tr>
+<td><code dir="auto">preparationCandidates</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">preparationCandidates</code></td>
+</tr>
+<tr>
+<td><code dir="auto">explorationRate</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">explorationRate</code></td>
+</tr>
+<tr>
+<td><code dir="auto">scheduler</code></td>
+<td><code dir="auto">"natural" | "synchronized-start"</code></td>
+<td><code dir="auto">"synchronized-start"</code></td>
+</tr>
+</tbody>
+</table>
+<p>The sequential suite uses one worker, random generation, and
+<code dir="auto">sequential.runs ?? runs ?? 20</code>. The concurrent suite always generates two
+workers with at least one operation each. Scenarios use their explicit
+workloads and the default execution scheduler. A failed conformance check or
+inconclusive verification fails its Vitest test with the corresponding
+reporting error.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="testcontract"><code dir="auto">testContract</code></h3><a class="sl-anchor-link" href="#testcontract"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “testContract”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">testContract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">const</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">object</span><span style="--0:#D6DEEB;--1:#403F53">></span><span style="--0:#D9F5DD;--1:#111111">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">name</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">string</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">contract</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Contract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">options</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">TestContractOptions</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">void</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function testContract<Subject, Model, const Operations extends object>(  name: string,  contract: Contract<Subject, Model, Operations>,  options: TestContractOptions<Subject>,): void;"><div></div></button></div></figure></div>
+<p>Registers one sequential test, one concurrent test, and one additional test
+per configured scenario. It does not return a result; use <code dir="auto">checkWorkload</code> or
+<code dir="auto">checkContract</code> directly when a caller needs to inspect result values.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">import</span><span style="--0:#D6DEEB;--1:#403F53"> { testContract } </span><span style="--0:#C792EA;--1:#8844AE">from</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">lxts/vitest</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">testContract</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">wallet</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, walletContract, {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">setup: </span><span style="--0:#82AAFF;--1:#3B61B0">createWalletSetup</span><span style="--0:#D6DEEB;--1:#403F53">(),</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">runs: </span><span style="--0:#F78C6C;--1:#AA0982">40</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">seed: </span><span style="--0:#F78C6C;--1:#AA0982">0xc0ffee</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">concurrent: {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">scheduler: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">synchronized-start</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">strategy: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">model-guided</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">},</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">scenario: [</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">      </span></span><span style="--0:#D6DEEB;--1:#403F53">name: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">competing withdrawals</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">      </span></span><span style="--0:#D6DEEB;--1:#403F53">workload: {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">prepare: [],</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">workers: [[invoke</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">withdraw</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#F78C6C;--1:#AA0982">75</span><span style="--0:#D6DEEB;--1:#403F53">)], [invoke</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">withdraw</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#F78C6C;--1:#AA0982">75</span><span style="--0:#D6DEEB;--1:#403F53">)]],</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">      </span></span><span style="--0:#D6DEEB;--1:#403F53">},</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">},</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">],</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">});</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="import { testContract } from &#x22;lxts/vitest&#x22;;testContract(&#x22;wallet&#x22;, walletContract, {  setup: createWalletSetup(),  runs: 40,  seed: 0xc0ffee,  concurrent: {    scheduler: &#x22;synchronized-start&#x22;,    strategy: &#x22;model-guided&#x22;,  },  scenario: [    {      name: &#x22;competing withdrawals&#x22;,      workload: {        prepare: [],        workers: [[invoke.withdraw(75)], [invoke.withdraw(75)]],      },    },  ],});"><div></div></button></div></figure></div>
+<p><code dir="auto">lxts/vitest</code> also re-exports the <code dir="auto">Contract</code>, <code dir="auto">VerificationResult</code>, and
+<code dir="auto">Workload</code> types from <code dir="auto">lxts</code>.</p> </div> <footer class="sl-flex astro-cgz3hl46"> <div class="meta sl-flex astro-cgz3hl46">   </div> <div class="pagination-links print:hidden astro-2yhfqtb3" dir="ltr"> <a href="/lxts/history-replay/" rel="prev" class="astro-2yhfqtb3"> <svg aria-hidden="true" class="astro-2yhfqtb3 astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-2yhfqtb3"> Previous <br class="astro-2yhfqtb3"> <span class="link-title astro-2yhfqtb3">Saving and replaying histories</span> </span> </a> <a href="/lxts/motivation-and-tradeoffs/" rel="next" class="astro-2yhfqtb3"> <svg aria-hidden="true" class="astro-2yhfqtb3 astro-o53esr72" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-2yhfqtb3"> Next <br class="astro-2yhfqtb3"> <span class="link-title astro-2yhfqtb3">Motivation and trade-offs</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>
