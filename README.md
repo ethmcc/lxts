@@ -17,7 +17,7 @@ unexpected operation results.
 ## Install
 
 ```sh
-npm install -D https://github.com/ethmcc/lxts/releases/download/v0.0.1-alpha.0/ethmcc-lxts-0.0.1-alpha.0.tgz
+npm install -D @ethmcc/lxts
 ```
 
 LXTS installs [fast-check](https://fast-check.dev/docs/introduction/getting-started/)
