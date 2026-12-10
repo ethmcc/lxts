@@ -17,12 +17,12 @@ unexpected operation results.
 ## Install
 
 ```sh
-npm install -D https://github.com/ethmcc/lxts/releases/download/v0.0.1-alpha.0/lxts-0.0.1-alpha.0.tgz
+npm install -D https://github.com/ethmcc/lxts/releases/download/v0.0.1-alpha.0/ethmcc-lxts-0.0.1-alpha.0.tgz
 ```
 
 LXTS installs [fast-check](https://fast-check.dev/docs/introduction/getting-started/)
 as a runtime dependency. Install `vitest` as a development dependency to use
-the optional `lxts/vitest` integration.
+the optional `@ethmcc/lxts/vitest` integration.
 
 ## Define a contract
 
@@ -32,7 +32,7 @@ reads. LXTS uses that contract to generate workloads and compare observed
 results with a legal sequential ordering.
 
 ```ts
-import { defineContract, operationFor } from "lxts";
+import { defineContract, operationFor } from "@ethmcc/lxts";
 import fc from "fast-check";
 
 interface Counter {
@@ -65,7 +65,7 @@ export const counterContract = defineContract({
 ## Run the contract with Vitest
 
 ```ts
-import { testContract } from "lxts/vitest";
+import { testContract } from "@ethmcc/lxts/vitest";
 import { counterContract } from "./counter.js";
 import { CounterStore } from "./counter-store.js";
 
@@ -75,7 +75,7 @@ testContract("counter", counterContract, {
 ```
 
 The integration registers sequential and concurrent checks. You can also call
-`checkWorkload` or `checkContract` directly from `lxts` to run explicit or
+`checkWorkload` or `checkContract` directly from `@ethmcc/lxts` to run explicit or
 generated workloads.
 
 ## What the result means
