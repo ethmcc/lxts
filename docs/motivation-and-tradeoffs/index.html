@@ -103,7 +103,7 @@ operations overlap.</p>
 <tr>
 <td>Concurrency stress tests</td>
 <td>Finds timing-sensitive failures</td>
-<td>Adds exact outcome checking and model-guided shrinking</td>
+<td>Checks results and tries to simplify failing workloads</td>
 </tr>
 <tr>
 <td>Load and soak tests</td>
@@ -177,7 +177,7 @@ of the sequential contract and the coverage of the workload.</p>
 <li>Choose a small state representation independent of database or framework
 details.</li>
 <li>Define the arguments and behavior of each operation.</li>
-<li>Use a synchronized concurrent workload for a reproducible first check.</li>
+<li>Start two workers together to exercise competing calls.</li>
 <li>Add campaign generation for more combinations.</li>
 <li>Save and replay a counterexample when a test finds a defect.</li>
 </ol>

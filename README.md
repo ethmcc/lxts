@@ -1,100 +1,97 @@
 # LXTS
 
-LXTS is a TypeScript library for testing concurrent implementations. Describe
-the operations your application supports and their expected sequential
-behavior, then run those operations concurrently against your implementation.
-LXTS checks whether the observed execution is consistent with that behavior.
-Use it in your test suite to catch concurrency issues such as lost updates and
-unexpected operation results.
+LXTS helps you catch concurrency bugs in TypeScript. You describe what each
+operation should do on its own. LXTS runs those operations concurrently
+against your code and checks whether any sequence of calls could explain
+the results.
 
-> **Alpha software.** LXTS is under active development, and its public API may
-> change substantially between releases. The source repository is private, and
-> external code contributions are not currently accepted. Use is governed by
-> the [PolyForm Internal Use License 1.0.0](LICENSE). That license permits
-> internal business use and modifications for permitted purposes, but it does
-> not permit recipients to distribute the software. It has no stated expiration.
+For example, suppose two requests each increment a counter that starts at
+zero. If both read zero and write back 1, both requests can succeed while
+one update gets lost. LXTS catches the bug because the counter should reach
+2 whichever request goes first.
 
-## Install
+[Follow the quickstart](https://ethmcc.github.io/lxts/quickstart/) to
+reproduce the lost update and verify the fix.
+
+## Test a shared counter
+
+Use Node.js 24 or newer. In your TypeScript project, install LXTS,
+fast-check, and Vitest.
 
 ```sh
-npm install -D @ethmcc/lxts
+npm install --save-dev @ethmcc/lxts@alpha fast-check@3 vitest@3
 ```
 
-LXTS installs [fast-check](https://fast-check.dev/docs/introduction/getting-started/)
-as a runtime dependency. Install `vitest` as a development dependency to use
-the optional `@ethmcc/lxts/vitest` integration.
-
-## Define a contract
-
-A contract describes valid operations and how each operation changes a simple
-sequential model. For example, a counter contract can describe increments and
-reads. LXTS uses that contract to generate workloads and compare observed
-results with a legal sequential ordering.
+Save the following test as `counter.test.ts`. The **contract** describes
+one increment. It adds 1 to the counter and returns the new value. The test
+gives two workers the same counter and asks each to increment it once.
 
 ```ts
-import { defineContract, operationFor } from "@ethmcc/lxts";
+import { checkWorkload, defineContract, invocationsFor, operationFor } from "@ethmcc/lxts";
 import fc from "fast-check";
+import { expect, it } from "vitest";
 
-interface Counter {
-  increment(amount: number): void | Promise<void>;
-  get(): number | Promise<number>;
+class Counter {
+  value = 0;
+  increment() {
+    return ++this.value;
+  }
 }
 
-const counterOperation = operationFor<Counter, number>();
-const increment = counterOperation({
-  args: fc.tuple(fc.integer({ min: 1, max: 3 })),
-  execute: (counter, [amount]) => counter.increment(amount),
-  transition: (state, [amount]) => ({ state: state + amount, result: undefined }),
-});
-const get = counterOperation({
-  args: fc.constant([] as const),
-  execute: (counter) => counter.get(),
-  transition: (state) => ({ state, result: state }),
-});
-
-export const counterContract = defineContract({
+const op = operationFor<Counter, number>();
+const contract = defineContract({
   initial: () => 0,
-  operations: { increment, get },
+  operations: {
+    increment: op({
+      args: fc.constant([] as const),
+      execute: (counter) => counter.increment(),
+      transition: (state) => ({ state: state + 1, result: state + 1 }),
+    }),
+  },
   observe: {
-    execute: (counter: Counter) => counter.get(),
-    expected: (model) => model,
+    execute: (counter: Counter) => counter.value,
+    expected: (state) => state,
   },
 });
-```
 
-## Run the contract with Vitest
-
-```ts
-import { testContract } from "@ethmcc/lxts/vitest";
-import { counterContract } from "./counter.js";
-import { CounterStore } from "./counter-store.js";
-
-testContract("counter", counterContract, {
-  setup: () => ({ subject: new CounterStore() }),
+it("preserves both increments", async () => {
+  const call = invocationsFor(contract);
+  const result = await checkWorkload(
+    contract,
+    { prepare: [], workers: [[call.increment()], [call.increment()]] },
+    { setup: () => ({ subject: new Counter() }) },
+  );
+  expect(result.status).toBe("verified");
 });
 ```
 
-The integration registers sequential and concurrent checks. You can also call
-`checkWorkload` or `checkContract` directly from `@ethmcc/lxts` to run explicit or
-generated workloads.
-
-## What the result means
-
-A verified result means the completed observed history has at least one legal
-sequential ordering consistent with the contract and real-time precedence
-constraints. It does not prove correctness for every possible workload or
-schedule. Workload generation and verification are bounded; if the search limit
-is reached, the result is inconclusive rather than a pass or a proven defect.
-Replay checks a saved history and does not rerun the original schedule.
-
-## Development
-
-Use Node.js 24 or newer and pnpm 12.23.0. From the repository root:
+Run the test with Vitest.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm check
-pnpm typecheck
-pnpm test
-pnpm build
+npx vitest run counter.test.ts
 ```
+
+The test passes. One worker gets 1, the other gets 2, and the final value
+is 2. The contract lets either worker go first, so you don't have to write
+a separate assertion for each order.
+
+## Test your own code
+
+- [Define a contract](https://ethmcc.github.io/lxts/contracts/) for the operations your application supports.
+- [Run a workload](https://ethmcc.github.io/lxts/workloads/) to test a specific combination of calls.
+- [Run a campaign](https://ethmcc.github.io/lxts/campaigns/) to generate combinations and simplify failing cases.
+- [Use the Vitest integration](https://ethmcc.github.io/lxts/vitest/) to add generated tests to your suite.
+
+The [API reference](https://ethmcc.github.io/lxts/api-reference/) lists
+the available options, return types, and errors.
+
+## Alpha status and license
+
+LXTS is under active development, and its public API may change substantially
+between releases. The source repository is private, and external code
+contributions are not currently accepted.
+
+Use is governed by the [PolyForm Internal Use License 1.0.0](LICENSE).
+That license permits internal business use and modifications for permitted
+purposes, but it does not permit recipients to distribute the software.
+It has no stated expiration.
