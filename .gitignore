@@ -1,3 +1,6 @@
 node_modules/
-dist/
+/dist/*
+!/dist/latest-alpha.sh
+!/dist/publish-alpha.sh
+!/dist/update-latest.sh
 .DS_Store
