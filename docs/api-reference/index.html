@@ -547,6 +547,30 @@ comparisons also receive copies so they cannot change the recorded values.</p>
 <td>Strategy used when LXTS creates its default arbitrary.</td>
 </tr>
 <tr>
+<td><code dir="auto">workers</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">2</code></td>
+<td>Number of concurrent workers.</td>
+</tr>
+<tr>
+<td><code dir="auto">workerMinOperations</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">1</code></td>
+<td>Minimum calls per worker.</td>
+</tr>
+<tr>
+<td><code dir="auto">workerOperations</code></td>
+<td><code dir="auto">number</code></td>
+<td>Guided <code dir="auto">1</code>, random <code dir="auto">4</code></td>
+<td>Maximum calls per worker.</td>
+</tr>
+<tr>
+<td><code dir="auto">prepareMinLength</code>, <code dir="auto">prepareLength</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">0</code>, <code dir="auto">3</code></td>
+<td>Minimum and maximum preparation calls.</td>
+</tr>
+<tr>
 <td><code dir="auto">shrinkBudget</code></td>
 <td><code dir="auto">number</code></td>
 <td><code dir="auto">20</code></td>
@@ -563,7 +587,10 @@ comparisons also receive copies so they cannot change the recorded values.</p>
 <p>Campaigns require <code dir="auto">setup</code> and default to <code dir="auto">nodeBudget: 100_000</code> and
 <code dir="auto">execution.scheduler: "synchronized-start"</code>. The default generator runs up to
 three preparation calls followed by two workers. Each worker makes one call
-with model guidance or one to four calls with <code dir="auto">"random"</code>.</p>
+with model guidance or one to four calls with <code dir="auto">"random"</code>. Both strategies
+use the <a href="#workloadarbitraryoptions">generation bounds</a>. A custom <code dir="auto">arbitrary</code>
+overrides the strategy and all five bounds. Shrinking may shorten a failing
+workload below the generation minimum.</p>
 <p>Without a retry policy, shrinking can make <code dir="auto">checked</code> exceed <code dir="auto">runs</code>. With a
 policy, retries consume the run budget and shrinking uses any remaining runs.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="feedbackretrypolicy"><code dir="auto">FeedbackRetryPolicy</code></h3><a class="sl-anchor-link" href="#feedbackretrypolicy"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “FeedbackRetryPolicy”</span></a></div>
@@ -727,19 +754,19 @@ retains both the counterexample and the cleanup error.</p>
 <td><code dir="auto">workers</code></td>
 <td><code dir="auto">number</code></td>
 <td><code dir="auto">2</code></td>
-<td>Number of workers for random generation. Model-guided generation always produces two workers.</td>
+<td>Number of workers for either strategy.</td>
 </tr>
 <tr>
 <td><code dir="auto">workerOperations</code></td>
 <td><code dir="auto">number</code></td>
 <td><code dir="auto">1</code></td>
-<td>Maximum operations per worker for random generation. Model-guided generation produces one per worker.</td>
+<td>Maximum operations per worker, inclusive.</td>
 </tr>
 <tr>
 <td><code dir="auto">workerMinOperations</code></td>
 <td><code dir="auto">number</code></td>
 <td><code dir="auto">1</code></td>
-<td>Minimum operations per worker for random generation. Model-guided generation produces one per worker.</td>
+<td>Minimum operations per worker. Set to zero to allow empty workers.</td>
 </tr>
 <tr>
 <td><code dir="auto">strategy</code></td>
@@ -757,7 +784,7 @@ retains both the counterexample and the cleanup error.</p>
 <td><code dir="auto">candidatePoolSize</code></td>
 <td><code dir="auto">number</code></td>
 <td><code dir="auto">20</code></td>
-<td>Candidate invocation count for model-guided operation pairs. Must be an integer of at least <code dir="auto">2</code>.</td>
+<td>Candidate invocation count per guided round. Must be an integer of at least <code dir="auto">2</code>.</td>
 </tr>
 <tr>
 <td><code dir="auto">explorationRate</code></td>
@@ -769,18 +796,20 @@ retains both the counterexample and the cleanup error.</p>
 </table>
 <p>Lengths and counts must be safe integers within valid bounds. <code dir="auto">prepareLength</code> must
 be at least <code dir="auto">prepareMinLength</code>; worker operation maximum must be at least its
-minimum. <code dir="auto">workers</code> must be at least <code dir="auto">1</code>. Only random generation accepts worker bounds.
+minimum. <code dir="auto">workers</code> must be at least <code dir="auto">1</code>. Both strategies sample each worker’s length separately.
 Only model-guided generation accepts candidate and exploration settings.
 Both accept preparation bounds. Pass a seed to <code dir="auto">fc.sample</code> when sampling directly.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="workloadarbitrary"><code dir="auto">workloadArbitrary</code></h3><a class="sl-anchor-link" href="#workloadarbitrary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “workloadArbitrary”</span></a></div>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">workloadArbitrary</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">object</span><span style="--0:#D6DEEB;--1:#403F53">></span><span style="--0:#D9F5DD;--1:#111111">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">contract</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Contract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">options</span><span style="--0:#7FDBCA;--1:#096E72">?:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">WorkloadArbitraryOptions</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">fast</span><span style="--0:#D6DEEB;--1:#403F53">-check</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#FFCB8B;--1:#111111">Arbitrary</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Workload</span><span style="--0:#D6DEEB;--1:#403F53">>;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function workloadArbitrary<Subject, Model, Operations extends object>(  contract: Contract<Subject, Model, Operations>,  options?: WorkloadArbitraryOptions,): fast-check.Arbitrary<Workload>;"><div></div></button></div></figure></div>
-<p>Creates workloads from the contract’s argument arbitraries. With the <code dir="auto">"random"</code>
-strategy, it uses the configured preparation length, worker count, and
-per-worker operation bounds. With <code dir="auto">"model-guided"</code>, it generates preparation
-operations based on model transitions and selects a pair of operations likely
-to expose state or result ordering effects. That strategy always returns two
-workers making one call each. Omit <code dir="auto">workers</code>, <code dir="auto">workerOperations</code> and
-<code dir="auto">workerMinOperations</code> when using model guidance.</p>
+<p>Creates workloads from the contract’s weighted operation and argument
+arbitraries. Random generation samples calls directly. Model guidance
+favors state-changing preparation and ranks competing calls by the effect
+of reversing their order. On larger workloads it samples possible model
+states after earlier calls, always respecting each worker’s program order.
+These orders guide sampling only. The actual history determines which
+orders the verifier can consider. Scoring cost grows quadratically with
+<code dir="auto">candidatePoolSize</code> and roughly linearly with the number of rounds for
+fixed worker counts.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="verification-values-and-histories">Verification, values, and histories</h2><a class="sl-anchor-link" href="#verification-values-and-histories"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Verification, values, and histories”</span></a></div>
 <div class="sl-heading-wrapper level-h3"><h3 id="verificationoptions"><code dir="auto">VerificationOptions</code></h3><a class="sl-anchor-link" href="#verificationoptions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “VerificationOptions”</span></a></div>
 <table>
@@ -802,7 +831,17 @@ workers making one call each. Omit <code dir="auto">workers</code>, <code dir="a
 </tbody>
 </table>
 <p>The selected value must be a non-negative integer. A budget of <code dir="auto">0</code> allows no
-search nodes and therefore returns an inconclusive result for verification.</p>
+search nodes and therefore returns an inconclusive result for verification.
+History validation, contract preflight and model initialization still run.</p>
+<p><code dir="auto">explored</code> counts each visit in the depth-first search, including the root
+and each complete ordering checked against the final observation. An empty
+history uses one node. A result mismatch rejects a candidate without
+entering a child. Different prefixes that reach the same model with the
+same remaining calls each count separately.</p>
+<p>The verifier returns <code dir="auto">inconclusive</code> if it needs another visit after using
+the budget. A witness or exhaustive rejection on the last allowed visit
+is conclusive. The budget limits visits, so transition counts and elapsed
+time can vary.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="verificationresult"><code dir="auto">VerificationResult</code></h3><a class="sl-anchor-link" href="#verificationresult"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “VerificationResult”</span></a></div>
 <table>
 <thead>
@@ -836,7 +875,10 @@ The main verifier retains up to 32 mismatches in a failed search.</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">verifyHistory</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">object</span><span style="--0:#D6DEEB;--1:#403F53">></span><span style="--0:#D9F5DD;--1:#111111">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">contract</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Contract</span><span style="--0:#D6DEEB;--1:#403F53">&#x3C;</span><span style="--0:#FFCB8B;--1:#111111">Subject</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Model</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Operations</span><span style="--0:#D6DEEB;--1:#403F53">>,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">history</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">History</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">  </span></span><span style="--0:#D7DBE0;--1:#403F53">options</span><span style="--0:#7FDBCA;--1:#096E72">?:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">VerificationOptions</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">VerificationResult</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="function verifyHistory<Subject, Model, Operations extends object>(  contract: Contract<Subject, Model, Operations>,  history: History,  options?: VerificationOptions,): VerificationResult;"><div></div></button></div></figure></div>
 <p>Searches for a sequential ordering that preserves real-time ordering and
 matches the contract’s operation results and optional final observation. It
-does not execute the subject.</p>
+does not execute the subject. Eligible calls are tried in ascending entry ID
+order. A call is eligible once every other call that completed at or
+before its invocation has been placed. The verifier explores each eligible
+prefix independently and never calls <code dir="auto">modelEquals</code> or caches model states.</p>
 <p>Throws <code dir="auto">HistoryValidationError</code> for malformed history or unknown operation
 names, <code dir="auto">ContractExecutionError</code> when the history contains thrown/pending
 outcomes or an observation that is missing or unexpected, and <code dir="auto">ContractTransitionError</code> when
@@ -1035,10 +1077,22 @@ active Vitest suite; call it from a test file or suite definition.</p>
 <td>Maximum concurrent preparation operations.</td>
 </tr>
 <tr>
+<td><code dir="auto">workers</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">2</code></td>
+<td>Concurrent worker count.</td>
+</tr>
+<tr>
+<td><code dir="auto">minOperationsPerWorker</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">1</code></td>
+<td>Minimum calls per concurrent worker.</td>
+</tr>
+<tr>
 <td><code dir="auto">maxOperationsPerWorker</code></td>
 <td><code dir="auto">number</code></td>
-<td><code dir="auto">12</code> for sequential and <code dir="auto">4</code> for random concurrent</td>
-<td>Limit for sequential and random concurrent generation. Nested overrides apply only to their own suite.</td>
+<td>Sequential <code dir="auto">12</code>, guided <code dir="auto">1</code>, random <code dir="auto">4</code></td>
+<td>Maximum calls per worker. Nested overrides apply only to their own suite.</td>
 </tr>
 <tr>
 <td><code dir="auto">maxSearchNodes</code></td>
@@ -1122,9 +1176,19 @@ active Vitest suite; call it from a test file or suite definition.</p>
 <td><code dir="auto">maxPrepareOperations ?? 3</code></td>
 </tr>
 <tr>
+<td><code dir="auto">workers</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">workers ?? 2</code></td>
+</tr>
+<tr>
+<td><code dir="auto">minOperationsPerWorker</code></td>
+<td><code dir="auto">number</code></td>
+<td><code dir="auto">minOperationsPerWorker ?? 1</code></td>
+</tr>
+<tr>
 <td><code dir="auto">maxOperationsPerWorker</code></td>
 <td><code dir="auto">number</code></td>
-<td><code dir="auto">maxOperationsPerWorker ?? 4</code></td>
+<td>Top-level limit, otherwise guided <code dir="auto">1</code> or random <code dir="auto">4</code></td>
 </tr>
 <tr>
 <td><code dir="auto">candidatePoolSize</code></td>
@@ -1149,13 +1213,12 @@ active Vitest suite; call it from a test file or suite definition.</p>
 </tbody>
 </table>
 <p>The nested strategy overrides the top-level strategy. Within <code dir="auto">concurrent</code>,
-only random generation accepts <code dir="auto">maxOperationsPerWorker</code>. Only model-guided
+both strategies accept worker counts and length bounds. Only model-guided
 generation accepts <code dir="auto">candidatePoolSize</code>, <code dir="auto">preparationCandidates</code> and
 <code dir="auto">explorationRate</code>. Incompatible suite settings fail before sampling.</p>
 <p>The sequential suite uses one worker, random generation, and
-<code dir="auto">sequential.runs ?? runs ?? 20</code>. The concurrent suite always generates two
-workers. Model-guided workers each make one call. Random workers each make
-one to <code dir="auto">maxOperationsPerWorker</code> calls. Scenarios use their explicit
+<code dir="auto">sequential.runs ?? runs ?? 20</code>. Each concurrent worker makes between
+<code dir="auto">minOperationsPerWorker</code> and <code dir="auto">maxOperationsPerWorker</code> calls. Scenarios use their explicit
 workloads and the default execution scheduler. A failed conformance check or
 inconclusive verification fails its Vitest test with the corresponding
 reporting error.</p>

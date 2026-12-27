@@ -98,12 +98,17 @@ sequential operation.</li>
 new model values instead of mutating shared model state; LXTS may evaluate
 different candidate orderings while checking a history.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="compare-results-and-states">Compare results and states</h2><a class="sl-anchor-link" href="#compare-results-and-states"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Compare results and states”</span></a></div>
-<p>LXTS compares results and model states by structure. If two results can be
+<p>LXTS compares results by structure by default. If two results can be
 equivalent despite differing fields, define <code dir="auto">equals(expected, actual)</code> on
 the operation or final observation. For example, you might compare payment
 amounts and statuses while ignoring timestamps.</p>
 <p>Use <code dir="auto">modelEquals(a, b)</code> on the contract to customize how model-guided
-generation compares states. Keep all comparison functions pure.</p>
+generation compares states. Generation defaults to structural equality.
+Verification never calls <code dir="auto">modelEquals</code>. Two models that score alike can
+still predict different results, for example when a transition depends on
+the insertion order of a Map. Keep transitions, expected observations and
+comparisons pure and deterministic. LXTS may evaluate them repeatedly while
+trying different orderings.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="choose-how-often-to-sample-an-operation">Choose how often to sample an operation</h2><a class="sl-anchor-link" href="#choose-how-often-to-sample-an-operation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Choose how often to sample an operation”</span></a></div>
 <p>To exercise withdrawals more often, add <code dir="auto">weight: 2</code> to the <code dir="auto">withdraw</code>
 definition. This gives it twice the default weight when LXTS samples
