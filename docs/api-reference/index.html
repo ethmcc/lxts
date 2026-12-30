@@ -397,7 +397,10 @@ sequences.</p>
 </tbody>
 </table>
 <p><code dir="auto">invocationDelays</code> does not delay preparation operations or the final
-observation. LXTS validates all three timer settings before preparation.
+observation. Zero and omitted invocation delays add no scheduling boundary;
+use a positive delay to explicitly yield through a timer before an invocation.
+Zero worker offsets likewise add no scheduling boundary. LXTS validates all
+three timer settings before preparation.
 Each value must be an integer from 0 through 2,147,483,647 milliseconds.
 The deadline applies only to asynchronous operations. Setup, synchronous
 calls, observation and teardown have no deadline.</p>
